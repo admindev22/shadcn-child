@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "description": "Tailwind CSS build for the Shadcn WordPress child theme",
   "scripts": {
-    "build": "postcss src/app.css -o dist/app.css --env production",
-    "dev": "postcss src/app.css -o dist/app.css --watch"
+    "build": "postcss src/app.css manage/woocommerce/src/woocommerce.css --dir dist --env production",
+    "dev": "postcss src/app.css manage/woocommerce/src/woocommerce.css --dir dist --watch"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",

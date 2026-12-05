@@ -7,6 +7,7 @@ module.exports = {
       './**/*.html',
       './src/**/*.{css,js}',
       './assets/**/*.{js,ts,jsx,tsx}',
+      './manage/**/*.{js,ts,jsx,tsx,json}',
       './theme.json',
       '!./node_modules/**',
       '!./dist/**',

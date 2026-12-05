@@ -9,7 +9,6 @@
 	let opener;
 	let placeholder;
 	let movedForm;
-	let previousOverflow;
 
 	document.addEventListener( 'click', function ( event ) {
 		const link = event.target.closest( 'a.wc-block-customer-account__link' );
@@ -31,9 +30,7 @@
 		content.querySelectorAll( 'form.login, form.register' ).forEach( function ( form ) {
 			form.action = dialog.dataset.accountUrl;
 		} );
-		previousOverflow = document.documentElement.style.overflow;
 		dialog.showModal();
-		document.documentElement.style.overflow = 'hidden';
 		const selected = dialog.querySelector( '[role="tab"][aria-selected="true"], input:not([type="hidden"])' );
 		if ( selected ) {
 			selected.focus();
@@ -53,7 +50,6 @@
 		}
 	} );
 	dialog.addEventListener( 'close', function () {
-		document.documentElement.style.overflow = previousOverflow;
 		if ( placeholder && movedForm ) {
 			placeholder.replaceWith( movedForm );
 			placeholder = null;

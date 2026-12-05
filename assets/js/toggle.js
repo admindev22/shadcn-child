@@ -17,7 +17,8 @@
 			}
 
 			button.setAttribute( 'type', 'button' );
-			button.setAttribute( 'aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode' );
+			const labels = window.shadcnChildToggle;
+			button.setAttribute( 'aria-label', isDark ? labels.lightMode : labels.darkMode );
 			button.setAttribute( 'aria-pressed', isDark ? 'true' : 'false' );
 			button.classList.add( 'shadcn-child-toggle' );
 			button.classList.add(
