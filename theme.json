@@ -26,7 +26,15 @@
         { "color": "oklch(0.987 0.022 95.277)", "name": "Destructive Foreground", "slug": "destructive-foreground" },
         { "color": "oklch(0.923 0.003 48.717)", "name": "Border", "slug": "border" },
         { "color": "oklch(0.923 0.003 48.717)", "name": "Input", "slug": "input" },
-        { "color": "oklch(0.709 0.01 56.259)", "name": "Ring", "slug": "ring" }
+        { "color": "oklch(0.709 0.01 56.259)", "name": "Ring", "slug": "ring" },
+        { "color": "oklch(0.985 0.001 106.423)", "name": "Sidebar", "slug": "sidebar" },
+        { "color": "oklch(0.147 0.004 49.25)", "name": "Sidebar Foreground", "slug": "sidebar-foreground" },
+        { "color": "oklch(0.666 0.179 58.318)", "name": "Sidebar Primary", "slug": "sidebar-primary" },
+        { "color": "oklch(0.279 0.077 45.635)", "name": "Sidebar Primary Foreground", "slug": "sidebar-primary-foreground" },
+        { "color": "oklch(0.97 0.001 106.424)", "name": "Sidebar Accent", "slug": "sidebar-accent" },
+        { "color": "oklch(0.216 0.006 56.043)", "name": "Sidebar Accent Foreground", "slug": "sidebar-accent-foreground" },
+        { "color": "oklch(0.923 0.003 48.717)", "name": "Sidebar Border", "slug": "sidebar-border" },
+        { "color": "oklch(0.709 0.01 56.259)", "name": "Sidebar Ring", "slug": "sidebar-ring" }
       ]
     },
     "layout": {
@@ -34,7 +42,7 @@
       "wideSize": "1200px"
     },
     "custom": {
-      "radius": "0"
+      "radius": "0.875rem"
     }
   },
   "styles": {
@@ -44,13 +52,25 @@
     },
     "elements": {
       "button": {
+        "color": {
+          "background": "var:preset|color|primary",
+          "text": "var:preset|color|primary-foreground"
+        },
         "border": {
           "radius": "var(--wp--custom--radius)"
         }
       },
       "link": {
         "color": {
-          "text": "var:preset|color|primary"
+          "text": "var(--shadcn-child-link, var(--wp--preset--color--primary))"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--shadcn-child-link, var(--wp--preset--color--primary))"
+          },
+          "typography": {
+            "textDecoration": "underline"
+          }
         }
       }
     },

@@ -4,6 +4,7 @@
 
 @layer base {
 	:root {
+		color-scheme: light;
 		--background: var(--wp--preset--color--background);
 		--foreground: var(--wp--preset--color--foreground);
 		--card: var(--wp--preset--color--card);
@@ -19,6 +20,7 @@
 		--accent: var(--wp--preset--color--accent);
 		--accent-foreground: var(--wp--preset--color--accent-foreground);
 		--destructive: var(--wp--preset--color--destructive);
+		--destructive-foreground: var(--wp--preset--color--destructive-foreground);
 		--border: var(--wp--preset--color--border);
 		--input: var(--wp--preset--color--input);
 		--ring: var(--wp--preset--color--ring);
@@ -27,18 +29,20 @@
 		--chart-3: oklch(0.444 0.011 73.639);
 		--chart-4: oklch(0.374 0.01 67.558);
 		--chart-5: oklch(0.268 0.007 34.298);
-		--sidebar: oklch(0.985 0.001 106.423);
-		--sidebar-foreground: oklch(0.147 0.004 49.25);
-		--sidebar-primary: oklch(0.666 0.179 58.318);
-		--sidebar-primary-foreground: oklch(0.987 0.022 95.277);
-		--sidebar-accent: oklch(0.97 0.001 106.424);
-		--sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-		--sidebar-border: oklch(0.923 0.003 48.717);
-		--sidebar-ring: oklch(0.709 0.01 56.259);
-		--radius: var(--wp--custom--radius, 0);
+		--sidebar: var(--wp--preset--color--sidebar);
+		--sidebar-foreground: var(--wp--preset--color--sidebar-foreground);
+		--sidebar-primary: var(--wp--preset--color--sidebar-primary);
+		--sidebar-primary-foreground: var(--wp--preset--color--sidebar-primary-foreground);
+		--sidebar-accent: var(--wp--preset--color--sidebar-accent);
+		--sidebar-accent-foreground: var(--wp--preset--color--sidebar-accent-foreground);
+		--sidebar-border: var(--wp--preset--color--sidebar-border);
+		--sidebar-ring: var(--wp--preset--color--sidebar-ring);
+		--radius: var(--wp--custom--radius, 0.875rem);
+		--shadcn-child-link: var(--primary);
 	}
 
-	.dark {
+	:root.dark {
+		color-scheme: dark;
 		--wp--preset--color--background: oklch(0.147 0.004 49.25);
 		--wp--preset--color--foreground: oklch(0.985 0.001 106.423);
 		--wp--preset--color--card: oklch(0.216 0.006 56.043);
@@ -54,28 +58,44 @@
 		--wp--preset--color--accent: oklch(0.268 0.007 34.298);
 		--wp--preset--color--accent-foreground: oklch(0.985 0.001 106.423);
 		--wp--preset--color--destructive: oklch(0.704 0.191 22.216);
+		--wp--preset--color--destructive-foreground: var(--wp--preset--color--background);
 		--wp--preset--color--border: oklch(1 0 0 / 10%);
 		--wp--preset--color--input: oklch(1 0 0 / 15%);
 		--wp--preset--color--ring: oklch(0.553 0.013 58.071);
-		--chart-1: oklch(0.869 0.005 56.366);
-		--chart-2: oklch(0.553 0.013 58.071);
-		--chart-3: oklch(0.444 0.011 73.639);
-		--chart-4: oklch(0.374 0.01 67.558);
-		--chart-5: oklch(0.268 0.007 34.298);
-		--sidebar: oklch(0.216 0.006 56.043);
-		--sidebar-foreground: oklch(0.985 0.001 106.423);
-		--sidebar-primary: oklch(0.769 0.188 70.08);
-		--sidebar-primary-foreground: oklch(0.279 0.077 45.635);
-		--sidebar-accent: oklch(0.268 0.007 34.298);
-		--sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-		--sidebar-border: oklch(1 0 0 / 10%);
-		--sidebar-ring: oklch(0.553 0.013 58.071);
+		--wp--preset--color--sidebar: oklch(0.216 0.006 56.043);
+		--wp--preset--color--sidebar-foreground: oklch(0.985 0.001 106.423);
+		--wp--preset--color--sidebar-primary: oklch(0.769 0.188 70.08);
+		--wp--preset--color--sidebar-primary-foreground: oklch(0.279 0.077 45.635);
+		--wp--preset--color--sidebar-accent: oklch(0.268 0.007 34.298);
+		--wp--preset--color--sidebar-accent-foreground: oklch(0.985 0.001 106.423);
+		--wp--preset--color--sidebar-border: oklch(1 0 0 / 10%);
+		--wp--preset--color--sidebar-ring: oklch(0.553 0.013 58.071);
+		--shadcn-child-link: var(--sidebar-primary);
 	}
 
 	:where(.wp-site-blocks) :focus-visible {
 		outline: 2px solid var(--wp--preset--color--ring, #a1a1a1);
 		outline-offset: 3px;
 	}
+}
+
+/* The default hidden state leaves the page usable without JavaScript. */
+:root.shadcn-child-is-loading .shadcn-child-page-skeleton[hidden] {
+	@apply block;
+}
+
+.shadcn-child-skeleton {
+	@apply rounded bg-muted motion-safe:animate-pulse;
+}
+
+/* Keep outlined and ghost buttons readable without changing explicit block colors. */
+.wp-block-button:is(.is-style-outline, .is-style-ghost) > .wp-block-button__link:not(.has-text-color, :hover) {
+	@apply text-link;
+}
+
+/* Domain Editor renders both actions with the default WordPress button class. */
+.domain-editor__actions > button[data-role="cancel"] {
+	@apply bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground;
 }
 
 /* Preserve the card class in content inserted before the pattern used the native card style. */

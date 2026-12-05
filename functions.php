@@ -82,5 +82,7 @@ function shadcn_child_enqueue_editor_assets() {
 }
 add_action( 'enqueue_block_assets', 'shadcn_child_enqueue_editor_assets' );
 
+require_once __DIR__ . '/manage/page-skeleton/bootstrap.php';
+
 // Comment out the next line to disable child-theme WooCommerce customizations.
 require_once __DIR__ . '/manage/woocommerce/bootstrap.php';

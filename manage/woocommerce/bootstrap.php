@@ -14,6 +14,38 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 require_once __DIR__ . '/account.php';
 
 /**
+ * Match the loading skeleton to WooCommerce routes.
+ *
+ * @param string $layout Default page skeleton layout.
+ * @return string
+ */
+function shadcn_child_woocommerce_skeleton_layout( $layout ) {
+	if ( is_cart() ) {
+		$cart = WC()->cart;
+		return $cart && $cart->is_empty() ? 'empty-cart' : 'cart';
+	}
+
+	if ( is_checkout() && ! is_order_received_page() ) {
+		return 'checkout';
+	}
+
+	if ( is_account_page() ) {
+		return 'account';
+	}
+
+	if ( is_product() ) {
+		return 'product';
+	}
+
+	if ( is_shop() || is_product_taxonomy() ) {
+		return 'collection';
+	}
+
+	return $layout;
+}
+add_filter( 'shadcn_child_page_skeleton_layout', 'shadcn_child_woocommerce_skeleton_layout' );
+
+/**
  * Enqueue WooCommerce styles after the shared child-theme styles.
  *
  * @return void
