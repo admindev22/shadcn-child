@@ -12,6 +12,7 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 }
 
 require_once __DIR__ . '/account.php';
+require_once __DIR__ . '/product-datagrid.php';
 
 /**
  * Match the loading skeleton to WooCommerce routes.

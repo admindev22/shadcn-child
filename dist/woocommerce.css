@@ -327,3 +327,20 @@
 html:has(#shadcn-child-account-modal[open]) {
 	overflow: hidden;
 }
+
+/* Keep the shop DataGrid aligned with the shadcn card treatment. */
+.shadcn-child-product-datagrid .datagrid-tanstack__table-wrap {
+	background-color: var(--card);
+	--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadcn-child-product-datagrid .datagrid-tanstack__link {
+	font-weight: 600;
+	text-underline-offset: 4px;
+}
+
+.shadcn-child-product-datagrid .datagrid-tanstack__link:hover {
+	text-decoration-line: underline;
+}

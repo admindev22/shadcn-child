@@ -229,3 +229,12 @@
 html:has(#shadcn-child-account-modal[open]) {
 	@apply overflow-hidden;
 }
+
+/* Keep the shop DataGrid aligned with the shadcn card treatment. */
+.shadcn-child-product-datagrid .datagrid-tanstack__table-wrap {
+	@apply bg-card shadow-sm;
+}
+
+.shadcn-child-product-datagrid .datagrid-tanstack__link {
+	@apply font-semibold underline-offset-4 hover:underline;
+}
