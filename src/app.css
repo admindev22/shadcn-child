@@ -24,11 +24,11 @@
 		--border: var(--wp--preset--color--border);
 		--input: var(--wp--preset--color--input);
 		--ring: var(--wp--preset--color--ring);
-		--chart-1: oklch(0.869 0.005 56.366);
-		--chart-2: oklch(0.553 0.013 58.071);
-		--chart-3: oklch(0.444 0.011 73.639);
-		--chart-4: oklch(0.374 0.01 67.558);
-		--chart-5: oklch(0.268 0.007 34.298);
+		--chart-1: #2563eb;
+		--chart-2: #a21caf;
+		--chart-3: #0891b2;
+		--chart-4: #7c3aed;
+		--chart-5: #be185d;
 		--sidebar: var(--wp--preset--color--sidebar);
 		--sidebar-foreground: var(--wp--preset--color--sidebar-foreground);
 		--sidebar-primary: var(--wp--preset--color--sidebar-primary);
@@ -43,33 +43,33 @@
 
 	:root.dark {
 		color-scheme: dark;
-		--wp--preset--color--background: oklch(0.147 0.004 49.25);
-		--wp--preset--color--foreground: oklch(0.985 0.001 106.423);
-		--wp--preset--color--card: oklch(0.216 0.006 56.043);
-		--wp--preset--color--card-foreground: oklch(0.985 0.001 106.423);
-		--wp--preset--color--popover: oklch(0.216 0.006 56.043);
-		--wp--preset--color--popover-foreground: oklch(0.985 0.001 106.423);
-		--wp--preset--color--primary: oklch(0.473 0.137 46.201);
-		--wp--preset--color--primary-foreground: oklch(0.987 0.022 95.277);
-		--wp--preset--color--secondary: oklch(0.274 0.006 286.033);
-		--wp--preset--color--secondary-foreground: oklch(0.985 0 0);
-		--wp--preset--color--muted: oklch(0.268 0.007 34.298);
-		--wp--preset--color--muted-foreground: oklch(0.709 0.01 56.259);
-		--wp--preset--color--accent: oklch(0.268 0.007 34.298);
-		--wp--preset--color--accent-foreground: oklch(0.985 0.001 106.423);
+		--wp--preset--color--background: #0b1220;
+		--wp--preset--color--foreground: #f1f5f9;
+		--wp--preset--color--card: #121d32;
+		--wp--preset--color--card-foreground: #f1f5f9;
+		--wp--preset--color--popover: #121d32;
+		--wp--preset--color--popover-foreground: #f1f5f9;
+		--wp--preset--color--primary: #93c5fd;
+		--wp--preset--color--primary-foreground: #0b1220;
+		--wp--preset--color--secondary: #1e3356;
+		--wp--preset--color--secondary-foreground: #dbeafe;
+		--wp--preset--color--muted: #1e293b;
+		--wp--preset--color--muted-foreground: #a5b4c8;
+		--wp--preset--color--accent: #40194c;
+		--wp--preset--color--accent-foreground: #f5d0fe;
 		--wp--preset--color--destructive: oklch(0.704 0.191 22.216);
 		--wp--preset--color--destructive-foreground: var(--wp--preset--color--background);
-		--wp--preset--color--border: oklch(1 0 0 / 10%);
-		--wp--preset--color--input: oklch(1 0 0 / 15%);
-		--wp--preset--color--ring: oklch(0.553 0.013 58.071);
-		--wp--preset--color--sidebar: oklch(0.216 0.006 56.043);
-		--wp--preset--color--sidebar-foreground: oklch(0.985 0.001 106.423);
-		--wp--preset--color--sidebar-primary: oklch(0.769 0.188 70.08);
-		--wp--preset--color--sidebar-primary-foreground: oklch(0.279 0.077 45.635);
-		--wp--preset--color--sidebar-accent: oklch(0.268 0.007 34.298);
-		--wp--preset--color--sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-		--wp--preset--color--sidebar-border: oklch(1 0 0 / 10%);
-		--wp--preset--color--sidebar-ring: oklch(0.553 0.013 58.071);
+		--wp--preset--color--border: #2d3c55;
+		--wp--preset--color--input: #657a99;
+		--wp--preset--color--ring: #e879f9;
+		--wp--preset--color--sidebar: #121d32;
+		--wp--preset--color--sidebar-foreground: #f1f5f9;
+		--wp--preset--color--sidebar-primary: #93c5fd;
+		--wp--preset--color--sidebar-primary-foreground: #0b1220;
+		--wp--preset--color--sidebar-accent: #40194c;
+		--wp--preset--color--sidebar-accent-foreground: #f5d0fe;
+		--wp--preset--color--sidebar-border: #2d3c55;
+		--wp--preset--color--sidebar-ring: #e879f9;
 		--shadcn-child-link: var(--sidebar-primary);
 	}
 
@@ -77,6 +77,24 @@
 		outline: 2px solid var(--wp--preset--color--ring, #a1a1a1);
 		outline-offset: 3px;
 	}
+}
+
+.shadcn-child-wordmark img {
+	@apply h-auto w-36 max-w-full sm:w-[220px];
+}
+
+.shadcn-child-wordmark .shadcn-child-wordmark-dark,
+.dark .shadcn-child-wordmark img:has(+ .shadcn-child-wordmark-dark) {
+	@apply hidden;
+}
+
+.dark .shadcn-child-wordmark .shadcn-child-wordmark-dark {
+	@apply inline-block;
+}
+
+/* Keep the light wordmark readable if the dark image is unavailable. */
+.dark .shadcn-child-wordmark img:only-child {
+	@apply bg-white;
 }
 
 /* The default hidden state leaves the page usable without JavaScript. */

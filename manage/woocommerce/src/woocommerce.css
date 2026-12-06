@@ -35,7 +35,7 @@
 	@apply min-h-10 rounded bg-primary text-primary-foreground;
 }
 
-/* Secondary actions use stone in both color modes. */
+/* Secondary actions use the shared theme colors. */
 .wc-block-components-button:is(.is-secondary, .is-style-secondary, .wc-block-components-totals-coupon__button):not(.is-link, .has-background, .has-text-color),
 .woocommerce-cart-form button:is([name="apply_coupon"], [name="update_cart"]):not(.has-background, .has-text-color) {
 	@apply min-h-10 rounded bg-secondary text-secondary-foreground;
